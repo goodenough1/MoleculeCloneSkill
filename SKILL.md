@@ -193,7 +193,7 @@ python3 scripts/tm_engine.py primers.json --csv primers.csv --latex
 python3 scripts/make_primer_sheet.py sheet.json
 ```
 
-**CHK 引物与克隆引物写进同一张 xlsx。** 每个构建只做一对；`产物` 列写 `CHK-1`，`模板` 写终载体或对应构建，`产物长度` 写实际 PCR 产物大小。方案正文单列一节写清这一对的引物位置、覆盖的插入片段、预期大小、退火温度和阴性对照。插入片段 >2 个时，这一对是硬性交付物，不能省略。
+**CHK 引物与克隆引物写进同一张 xlsx。** 每个构建只做一对；`产物` 列写 `CHK-1` 这类带 `CHK` 标记的名字，`模板` 写终载体或对应构建，`产物长度` 写实际 PCR 产物大小。方案正文单列一节写清这一对的引物位置、覆盖的插入片段、预期大小、退火温度和阴性对照。插入片段 >2 个时，这一对是硬性交付物，不能省略。`reconcile.py` 会跳过带 `CHK` 标记的产物，不做验证文件长度核对。
 
 **同一模板的片段排在一起。** 引物表按模板分组，来自同一管质粒的几对相邻（例如三个 P2A 片段都来自 pBApo，就连续排），操作时一次拿出一管模板就能配完这几管反应。组内保持原来的先后，别打乱。
 
@@ -278,5 +278,5 @@ python3 scripts/simulate_build.py design.json --outdir 验证/mPhyB-WT --sheet �
 - `assets/primer_design_template.xlsx`：实验室引物表模板原件，版式与公式的参照。
 - `scripts/simulate_build.py`：按引物模拟每个 PCR、按同源臂模拟 Gibson，把片段与产物写成 `.dna`。
 - `scripts/snapgene_io.py`：`.dna` 读写（跳过序列前的 flags 字节，按需写线性/环状拓扑）。
-- `scripts/reconcile.py`：对账，比对引物表、设计 JSON、验证目录、文档正文是否一致。
+- `scripts/reconcile.py`：对账，比对引物表、设计 JSON、验证目录、文档正文是否一致；自动跳过带 CHK 标记的产物。
 - `scripts/check_colony_pcr.py`：菌落 PCR 三条判据（目标唯一、每条插入都有独有序列进产物、来源模板零扩增）。

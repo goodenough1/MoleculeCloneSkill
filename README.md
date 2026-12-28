@@ -11,7 +11,7 @@
 - `scripts/tm_engine.py`：固定参数的 Tm 与退火温度引擎
 - `scripts/simulate_build.py`：按引物模拟每个 PCR、按同源臂模拟 Gibson，把片段（线性）与产物（环状）写成 `.dna` 并与目标比对
 - `scripts/snapgene_io.py`：`.dna` 读写，含拓扑 flags 与 feature 颜色
-- `scripts/reconcile.py`：对账，比对引物表、设计 JSON、验证目录、文档正文
+- `scripts/reconcile.py`：对账，比对引物表、设计 JSON、验证目录、文档正文；自动跳过带 CHK 标记的产物
 - `scripts/check_colony_pcr.py`：菌落 PCR 三条判据（目标唯一、覆盖全部插入、来源模板零扩增；骨架拆段时用 CHK-only design 只检查真正的插入片段）
 - `scripts/make_primer_sheet.py`：按实验室模板生成引物表 xlsx（逐对合并、`LEN`/`AVERAGE`/`IF` 公式）
 - `assets/primer_design_template.xlsx`：实验室引物表模板原件

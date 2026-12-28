@@ -78,7 +78,7 @@ def main(argv=None):
         for f in glob.glob(os.path.join(args.verify, "**", "*.dna"), recursive=True):
             found.setdefault(os.path.splitext(os.path.basename(f))[0], f)
         for x in rows:
-            if not x["size"] or x["product"].endswith("-CHK"):
+            if not x["size"] or "CHK" in x["product"]:
                 continue
             f = found.get(x["product"])
             if not f:
